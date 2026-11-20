@@ -1,20 +1,19 @@
 User-agent: *
 Allow: /
-Allow: /home
-Allow: /about
-Allow: /contact
-Allow: /pricing
+Allow: /privacy
+Allow: /terms
 
-# Public Auth Entry Points
-Allow: /auth/login
-Allow: /auth/register
-
-# Private Auth State Sub-pages
-Disallow: /auth/forgot-password
-Disallow: /auth/reset-password
-Disallow: /auth/verify-email
-
-# Internal App Modules
+# Disallow legacy and app sub-pages
+Disallow: /pricing
+Disallow: /about
+Disallow: /contact
+Disallow: /waitlist
+Disallow: /product/
+Disallow: /solution/
+Disallow: /invoice/
+Disallow: /i/
+Disallow: /r/
+Disallow: /auth/
 Disallow: /dashboard/
 Disallow: /sales/
 Disallow: /admin/

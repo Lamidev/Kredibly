@@ -76,14 +76,19 @@ const App = () => {
         {/* Landing page accessible at /home for development/reference */}
         <Route path="/home" element={<LandingPage />} />
         
-        <Route path="/about" element={<AboutUs />} />
-        <Route path="/contact" element={<SupportHub />} />
+        {/* Legacy public pages redirected to home */}
+        <Route path="/about" element={<Navigate to="/" replace />} />
+        <Route path="/contact" element={<Navigate to="/" replace />} />
+        <Route path="/product/:id" element={<Navigate to="/" replace />} />
+        <Route path="/product" element={<Navigate to="/" replace />} />
+        <Route path="/solution/:id" element={<Navigate to="/" replace />} />
+        <Route path="/solution" element={<Navigate to="/" replace />} />
+        <Route path="/pricing" element={<Navigate to="/" replace />} />
+        <Route path="/waitlist" element={<Navigate to="/" replace />} />
+
+        {/* Legal pages */}
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/terms" element={<TermsOfService />} />
-
-        <Route path="/product/:id" element={<ProductPage />} />
-        <Route path="/solution/:id" element={<SolutionPage />} />
-        <Route path="/pricing" element={<PricingPage />} />
         {/* V2: Public invoice/receipt browser routes removed — all customer interactions are WhatsApp-native */}
         {/* <Route path="/invoice/:id" element={<PublicInvoicePage />} /> */}
         {/* <Route path="/i/:id" element={<PublicInvoicePage />} /> */}
