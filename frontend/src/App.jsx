@@ -3,7 +3,6 @@ import { useAuth } from "./context/AuthContext";
 import ScrollToTop from "./components/ui/ScrollToTop";
 
 import LandingPage from "./pages/public/landing-page";
-import TransitionPage from "./pages/public/TransitionPage";
 import AboutUs from "./pages/public/about-us";
 import SupportHub from "./pages/public/support-hub";
 import PrivacyPolicy from "./pages/public/privacy-policy";
@@ -72,8 +71,7 @@ const App = () => {
       <ScrollToTop />
       <Routes>
         {/* Public Routes */}
-        <Route path="/" element={<TransitionPage />} />
-        <Route path="/home-legacy" element={<LandingPage />} />
+        <Route path="/" element={<LandingPage />} />
         
         {/* Landing page accessible at /home for development/reference */}
         <Route path="/home" element={<LandingPage />} />

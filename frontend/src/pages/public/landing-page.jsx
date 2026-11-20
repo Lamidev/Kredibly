@@ -260,7 +260,6 @@ const LandingPage = () => {
     ];
 
     const location = useLocation();
-    const [showInstallBanner, setShowInstallBanner] = useState(false);
     const [showVideoModal, setShowVideoModal] = useState(false);
 
 
@@ -278,18 +277,6 @@ const LandingPage = () => {
             window.scrollTo(0, 0);
         }
     }, [location]);
-
-    useEffect(() => {
-        const dismissed = localStorage.getItem('kredibly_install_dismissed');
-        if (dismissed) return;
-        const t = setTimeout(() => setShowInstallBanner(true), 4000);
-        return () => clearTimeout(t);
-    }, []);
-
-    const dismissInstallBanner = () => {
-        setShowInstallBanner(false);
-        localStorage.setItem('kredibly_install_dismissed', '1');
-    };
 
     return (
         <div className="noise-bg" style={{
@@ -971,83 +958,6 @@ const LandingPage = () => {
 
 
             <PublicFooter />
-
-            {/* Install Banner */}
-            {showInstallBanner && (
-                <motion.div
-                    initial={{ opacity: 0, y: 80, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 60, scale: 0.95 }}
-                    transition={{ type: 'spring', stiffness: 280, damping: 28 }}
-                    style={{
-                        position: 'fixed',
-                        bottom: '24px',
-                        right: '24px',
-                        zIndex: 9999,
-                        background: 'white',
-                        borderRadius: '24px',
-                        boxShadow: '0 24px 64px -12px rgba(76,29,149,0.22), 0 0 0 1px rgba(76,29,149,0.08)',
-                        padding: '24px 28px 22px',
-                        maxWidth: '340px',
-                        width: 'calc(100vw - 48px)',
-                        fontFamily: 'inherit'
-                    }}
-                >
-                    <button
-                        onClick={dismissInstallBanner}
-                        style={{
-                            position: 'absolute', top: '16px', right: '16px',
-                            background: 'none', border: 'none', cursor: 'pointer',
-                            color: '#94A3B8', padding: '4px', display: 'flex', alignItems: 'center'
-                        }}
-                        aria-label="Dismiss"
-                    >
-                        <X size={18} />
-                    </button>
-
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '16px' }}>
-                        <div style={{
-                            width: '52px', height: '52px', borderRadius: '16px',
-                            background: 'linear-gradient(135deg, #4C1D95 0%, #7C3AED 100%)',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            flexShrink: 0
-                        }}>
-                            <Smartphone size={26} color="white" />
-                        </div>
-                        <div>
-                            <p style={{ fontWeight: 700, fontSize: '1.05rem', color: '#0F172A', margin: 0, lineHeight: 1.3 }}>Install Kredibly App</p>
-                            <p style={{ color: '#64748B', fontSize: '0.82rem', margin: '4px 0 0', lineHeight: 1.4 }}>Add to your home screen for instant access and a better mobile experience.</p>
-                        </div>
-                    </div>
-
-                    <div style={{ height: '1px', background: '#F1F5F9', marginBottom: '18px' }} />
-
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                            <div style={{
-                                width: '28px', height: '28px', borderRadius: '50%',
-                                background: 'rgba(76,29,149,0.08)', display: 'flex',
-                                alignItems: 'center', justifyContent: 'center',
-                                fontWeight: 700, fontSize: '0.8rem', color: '#4C1D95', flexShrink: 0
-                            }}>1</div>
-                            <p style={{ color: '#334155', fontSize: '0.88rem', margin: 0, lineHeight: 1.4 }}>
-                                Tap the <strong>Share</strong> button ⬆ in Safari or Chrome
-                            </p>
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                            <div style={{
-                                width: '28px', height: '28px', borderRadius: '50%',
-                                background: 'rgba(76,29,149,0.08)', display: 'flex',
-                                alignItems: 'center', justifyContent: 'center',
-                                fontWeight: 700, fontSize: '0.8rem', color: '#4C1D95', flexShrink: 0
-                            }}>2</div>
-                            <p style={{ color: '#334155', fontSize: '0.88rem', margin: 0, lineHeight: 1.4 }}>
-                                Choose <strong>Add to Home Screen</strong> ⊞
-                            </p>
-                        </div>
-                    </div>
-                </motion.div>
-            )}
 
             {/* Video Demo Modal */}
             <AnimatePresence>

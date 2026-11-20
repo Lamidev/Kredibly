@@ -106,11 +106,6 @@ const PublicFooter = () => {
                             </a>
                         </div>
                     </div>
-
-                    {/* Legal Notice Below */}
-                    <div className="footer-legal-line-mobile">
-                        © {new Date().getFullYear()} Kredibly · A product of AkinByte Technologies Limited (RC-9466327). All rights reserved.
-                    </div>
                 </div>
             </div>
 
